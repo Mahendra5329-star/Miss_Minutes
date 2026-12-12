@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Miss Minutes AI</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <div class="brand">
+      <div class="mascot">◷</div>
+      <div>
+        <h1>Miss Minutes</h1>
+        <small id="mascotMood">READY TO HELP</small>
+      </div>
+    </div>
+    <div class="clock">
+      <div id="liveTime">--:--</div>
+      <small id="liveDate"></small>
+    </div>
+    <button id="settingsBtn" class="ghost" aria-label="Settings">⚙</button>
+  </header>
+
+  <main class="grid">
+    <section class="card chat">
+      <div id="messages" class="messages" aria-live="polite">
+        <div class="message assistant">
+          <div class="avatar">◷</div>
+          <div class="bubble"><b>Miss Minutes</b><p>Hi there! I'm Miss Minutes. Ask me anything, plan your day, or set a reminder.</p></div>
+        </div>
+      </div>
+      <div class="chips">
+        <button class="chip" data-prompt="Plan my day">Plan my day</button>
+        <button class="chip" data-prompt="What time is it?">What time is it?</button>
+        <button class="chip" data-prompt="Tell me a fun fact">Fun fact</button>
+      </div>
+      <div class="composer">
+        <textarea id="chatInput" rows="1" placeholder="Type a message…"></textarea>
+        <button id="micBtn" class="ghost" aria-label="Voice input">🎤</button>
+        <button id="sendBtn">Send</button>
+      </div>
+      <div class="row">
+        <button id="speakToggle" class="ghost">🔊 Voice replies: ON</button>
+        <small id="voiceStatus">Voice input ready.</small>
+      </div>
+    </section>
+
+    <aside class="side">
+      <section class="card">
+        <h2>Quick apps</h2>
+        <div class="apps">
+          <button data-app="whatsapp">WhatsApp</button>
+          <button data-app="youtube">YouTube</button>
+          <button data-app="instagram">Instagram</button>
+          <button data-app="gmail">Gmail</button>
+          <button data-app="maps">Maps</button>
+          <button data-app="github">GitHub</button>
+        </div>
+        <form id="searchForm" class="inline">
+          <input id="searchInput" placeholder="Search Google…">
+          <button>Go</button>
+        </form>
+      </section>
+
+      <section class="card">
+        <h2>Reminder Desk</h2>
+        <form id="reminderForm">
+          <input id="reminderText" placeholder="Remind me to…" required>
+          <input id="reminderTime" type="datetime-local" required>
+          <button>Add reminder</button>
+        </form>
+        <div id="reminderList"></div>
+      </section>
+
+      <section class="card">
+        <h2>Memory</h2>
+        <label class="switch"><input type="checkbox" id="memoryToggle"> Save chats in this browser</label>
+        <div class="row">
+          <button id="viewMemory" class="ghost">View</button>
+          <button id="clearMemory" class="ghost">Clear</button>
+        </div>
+        <pre id="memoryArea" hidden></pre>
+      </section>
+    </aside>
+  </main>
+
+  <dialog id="settingsDialog">
+    <h2>Settings</h2>
+    <label>Assistant name <input id="assistantName"></label>
+    <label>Voice language
+      <select id="voiceLanguage">
+        <option value="en-IN">English (India)</option>
+        <option value="en-US">English (US)</option>
+        <option value="en-GB">English (UK)</option>
+        <option value="hi-IN">Hindi</option>
+      </select>
+    </label>
+    <div class="row">
+      <button id="saveSettings">Save</button>
+      <button class="ghost" onclick="this.closest('dialog').close()">Close</button>
+    </div>
+  </dialog>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
